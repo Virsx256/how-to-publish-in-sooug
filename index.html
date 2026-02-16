@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الإعلان | سوقكم أونلاين</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --dark-bg: #0a0c10;
+            --gold: #ffb400;
+            --premium: #00d2ff;
+            --card-bg: #161b22;
+            --text-gray: #8b949e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* رأس الصفحة المتحرك */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #1a73e822, var(--dark-bg));
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, #1a73e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* المسار البصري للإعلان */
+        .journey-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* الخط الواصل بين العناصر */
+        .journey-container::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            right: 50px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .step-block {
+            position: relative;
+            margin-bottom: 60px;
+            padding-right: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease;
+        }
+
+        .step-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* أيقونة النقطة */
+        .step-point {
+            position: absolute;
+            right: 41px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border: 4px solid var(--dark-bg);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.4rem; }
+        p { color: var(--text-gray); font-size: 1rem; }
+
+        /* قسم الصور */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .img-placeholder {
+            height: 80px;
+            background: #21262d;
+            border-radius: 10px;
+            border: 1px dashed #484f58;
+        }
+
+        /* قسم الخطط المتجاوب */
+        .plans-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .plan-item {
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #30363d;
+        }
+        .gold { background: rgba(255, 180, 0, 0.1); border-color: var(--gold); color: var(--gold); }
+        .premium { background: rgba(0, 210, 255, 0.1); border-color: var(--premium); color: var(--premium); }
+
+        /* الحيوان الكرتوني المتحرك */
+        #mascot {
+            position: fixed;
+            left: -100px;
+            bottom: 20px;
+            width: 100px;
+            z-index: 1000;
+            transition: 0.5s ease-out;
+            pointer-events: none;
+        }
+
+        /* الزر السفلي العائم */
+        .publish-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(26, 115, 232, 0.4);
+            z-index: 999;
+        }
+
+        @media (max-width: 600px) {
+            .journey-container::before { right: 20px; }
+            .step-block { padding-right: 50px; }
+            .step-point { right: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<img src="https://cdn-icons-png.flaticon.com/512/235/235861.png" id="mascot" alt="Mascot">
+
+<header>
+    <h1>سوقكم أونلاين</h1>
+    <p>دليلك المتكامل لنشر إعلانك الأول باحترافية</p>
+</header>
+
+<div class="journey-container">
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card">
+            <h3>1. نقطة الانطلاق</h3>
+            <p>افتح التطبيق، وفي الشريط السفلي ستجد علامة <strong>(+)</strong>. اضغط عليها لتبدأ سحر البيع.</p>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card">
+            <h3>2. تحديد الهوية</h3>
+            <p>اختر القسم الرئيسي، ثم القسم الفرعي، وحدد موقعك الجغرافي بدقة لتصل لعملائك المحليين.</p>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card">
+            <h3>3. تفاصيل الإعلان</h3>
+            <p>اختر نوع الإعلان (منتج أو متجر). ضع عنواناً جذاباً، وصفاً مفصلاً، السعر، والكلمات المفتاحية التي تضمن ظهورك في نتائج البحث.</p>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card">
+            <h3>4. الألبوم البصري</h3>
+            <p>ارفع الصورة المصغرة الأساسية، واتبعها بـ 3 صور توضيحية (صورة واحدة على الأقل إلزامية).</p>
+            <div class="media-grid">
+                <div class="img-placeholder" style="border-style: solid; border-color: var(--primary);"></div>
+                <div class="img-placeholder"></div>
+                <div class="img-placeholder"></div>
+                <div class="img-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card">
+            <h3>5. باقات التميز</h3>
+            <p>اختر الخطة التي تناسب طموحاتك لزيادة المشاهدات والمبيعات:</p>
+            <div class="plans-wrapper">
+                <div class="plan-item gold">الذهبية</div>
+                <div class="plan-item premium">المميزة</div>
+                <div class="plan-item">العادية</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-block">
+        <div class="step-point"></div>
+        <div class="content-card" style="border-color: var(--primary);">
+            <h3>6. النشر والمتابعة</h3>
+            <p>بعد النشر، توجه إلى صفحة <strong>إعلاناتي</strong> في الشريط السفلي لمراقبة تفاعل المشترين مع إعلانك.</p>
+        </div>
+    </div>
+</div>
+
+<a href="#" class="publish-fab">ابدأ النشر الآن</a>
+
+<script>
+    // أنيميشن الظهور عند التمرير
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                moveMascot();
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.step-block').forEach(block => observer.observe(block));
+
+    // تحريك الحيوان الكرتوني
+    const mascot = document.getElementById('mascot');
+    function moveMascot() {
+        mascot.style.left = '20px';
+        setTimeout(() => {
+            mascot.style.left = '-100px';
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
+
